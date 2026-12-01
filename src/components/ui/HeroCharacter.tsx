@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
-import { motion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
+import { RotateCw } from 'lucide-react'
+import profilePhoto from '../../assets/profile-mask.webp'
 
 const CSS = `
 @keyframes spFloat {
@@ -78,7 +80,16 @@ interface Props {
 
 export function HeroCharacter({ alert = false, sensing = false, onSense }: Props) {
   const [tilt, setTilt] = useState({ x: 0, y: 0 })
+  const [flipped, setFlipped] = useState(false)
+  const [revealedOnce, setRevealedOnce] = useState(false)
   const wrapRef = useRef<HTMLDivElement>(null)
+  const reduced = useReducedMotion()
+
+  const handleClick = () => {
+    onSense()
+    setRevealedOnce(true)
+    setFlipped(f => !f)
+  }
 
   useEffect(() => {
     const id = 'sp-glitch-css'
@@ -114,14 +125,22 @@ export function HeroCharacter({ alert = false, sensing = false, onSense }: Props
       transition={{ duration: 0.7, ease: [0.25, 0.46, 0.45, 0.94] }}
       className="relative flex justify-center"
     >
-      <button type="button" onClick={onSense} aria-label="Trigger spider sense" className="rounded-[45%]"
-        style={{ animation: 'spFloat 3.8s ease-in-out infinite, spGlitch 9s ease-in-out infinite' }}>
+      <button type="button" onClick={handleClick}
+        aria-label={flipped ? 'Show the Spider-Man mask' : 'Reveal my photo'}
+        className="relative rounded-[45%] w-[130px] md:w-[245px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jarvis/50 focus-visible:ring-offset-4 focus-visible:ring-offset-bg"
+        style={{ animation: 'spFloat 3.8s ease-in-out infinite, spGlitch 9s ease-in-out infinite', perspective: 1000 }}>
+        <motion.div
+          style={{ transformStyle: 'preserve-3d', position: 'relative' }}
+          animate={{ rotateY: flipped ? 180 : 0 }}
+          transition={{ duration: reduced ? 0 : 0.7, ease: [0.4, 0, 0.2, 1] }}
+        >
         <svg
           viewBox="0 0 240 300"
-          className="hero-face w-[160px] md:w-[300px] h-auto overflow-visible"
+          className="hero-face w-full h-auto overflow-visible"
           style={{
             transform: `perspective(700px) rotateY(${tilt.x * 14}deg) rotateX(${tilt.y * -10}deg)`,
             transition: 'transform 0.15s ease-out',
+            backfaceVisibility: 'hidden',
           }}
           aria-hidden="true"
         >
@@ -193,6 +212,26 @@ export function HeroCharacter({ alert = false, sensing = false, onSense }: Props
             ))}
           </g>
         </svg>
+
+        {/* Back face — revealed once the mask has been clicked at least once. Background already cut out, so it renders at full size, no shape clipping. Sized off the HUD ring (not the smaller mask box) so the photo isn't shrunk down to the mask's own footprint. */}
+        {revealedOnce && (
+          <div
+            className="absolute left-1/2 top-[44%] w-[168px] min-[360px]:w-[186px] md:w-[335px] lg:w-[267px] xl:w-[335px]"
+            style={{ transform: 'translate(-50%, -50%) rotateY(180deg)', backfaceVisibility: 'hidden' }}
+          >
+            <img src={profilePhoto} alt="" className="w-full h-auto" aria-hidden="true" />
+          </div>
+        )}
+        </motion.div>
+
+        {/* Non-verbal cue that the mask is interactive — pulses so a visitor notices without a label. Sits in the open space outside the HUD ring, level with the mask's midline, clear of the ARC ONLINE / THREAT SCAN connector lines. */}
+        <motion.span
+          className="absolute top-1/2 -translate-y-1/2 right-[-76px] md:right-[-116px] lg:right-[-50px] xl:right-[-50px] flex items-center justify-center w-5 h-5 md:w-6 md:h-6 rounded-full bg-black/50 ring-1 ring-primary/50 text-white/80 backdrop-blur-sm"
+          animate={reduced ? undefined : { scale: [1, 1.12, 1], opacity: [0.7, 1, 0.7] }}
+          transition={{ repeat: Infinity, duration: 2.2, ease: 'easeInOut' }}
+        >
+          <RotateCw className="w-2.5 h-2.5 md:w-3 md:h-3" strokeWidth={2.5} />
+        </motion.span>
       </button>
     </motion.div>
   )

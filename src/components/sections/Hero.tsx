@@ -80,7 +80,7 @@ export function Hero() {
 
       {/* Content — two-column split */}
       <div className="relative z-10 w-full max-w-6xl mx-auto px-6">
-        <div className="hero-layout flex flex-col-reverse lg:flex-row items-center justify-center gap-2 md:gap-8 lg:gap-16 min-h-screen pt-20 pb-16 md:py-24">
+        <div className="hero-layout flex flex-col-reverse lg:flex-row items-center justify-center gap-8 md:gap-8 lg:gap-16 min-h-screen pt-20 pb-16 md:py-24">
 
           {/* LEFT: Text content — left-aligned */}
           <div className="w-full lg:w-auto flex-1 text-left">
