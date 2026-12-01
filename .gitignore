@@ -28,3 +28,6 @@ Photo Dumps/
 # editor settings
 .idea/
 .vscode/
+
+# local dev-server preview config (per-machine)
+.claude/

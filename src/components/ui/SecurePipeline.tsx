@@ -60,6 +60,7 @@ export function SecurePipeline() {
     id: `pipeline-tab-${steps[i].id}`,
     'aria-selected': i === active,
     'aria-controls': `pipeline-panel-${steps[i].id}`,
+    'aria-label': steps[i].label,
     tabIndex: i === active ? 0 : -1,
     onClick: () => pick(i),
   })

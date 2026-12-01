@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "src/index.css"
+        ],
+        "createdAt": "2026-12-01T14:02:33.091Z",
+        "reason": "user confirmed: Spider-Man red to Iron Man gold gradient is a deliberate, explicitly reaffirmed brand identity"
+      }
+    ]
+  }
+}

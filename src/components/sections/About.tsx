@@ -23,12 +23,12 @@ export function About() {
       <div className="grid md:grid-cols-2 gap-12 items-start">
         <AnimatedSection delay={0.1}>
           <div className="space-y-5 text-muted leading-relaxed">
-            <p className="text-lg text-foreground/90">
+            <p className="text-lg text-foreground/90 [text-wrap:pretty]">
               I work across cloud, application and operational security: finding risk, fixing it and
               making sure it stays fixed. Good security is invisible to users and enabling for
               engineers, not a blocker that shows up at the end of a sprint.
             </p>
-            <p>
+            <p className="[text-wrap:pretty]">
               When I'm not chasing down a stubborn misconfiguration, I'm hunting bugs on HackerOne
               or reading about AI × security intersections.
             </p>

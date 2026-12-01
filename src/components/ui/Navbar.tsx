@@ -9,6 +9,7 @@ const navItems = [
   { label: 'Projects', href: '#projects' },
   { label: 'Work', href: '#work' },
   { label: 'Code', href: '#open-source' },
+  { label: 'Contact', href: '#contact' },
 ]
 
 const socials = [

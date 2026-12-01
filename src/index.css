@@ -200,15 +200,15 @@
   }
 
   .glow-red {
-    box-shadow: 0 0 24px rgba(204, 20, 20, 0.20);
+    box-shadow: 0 2px 24px 2px rgba(204, 20, 20, 0.20);
   }
 
   .glow-gold {
-    box-shadow: 0 0 24px rgba(232, 160, 0, 0.18);
+    box-shadow: 0 2px 24px 2px rgba(232, 160, 0, 0.18);
   }
 
   .glow-jarvis {
-    box-shadow: 0 0 24px rgba(0, 200, 255, 0.18);
+    box-shadow: 0 2px 24px 2px rgba(0, 200, 255, 0.18);
   }
 }
 
