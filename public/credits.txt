@@ -1,0 +1,9 @@
+Tool logos are trademarks of their respective owners, shown only to identify the tools.
+
+Icon sources (via Iconify):
+- OpenVAS icon: selfh.st/icons, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+- Nmap icon: file-icons, ISC license
+- Azure and Ghidra icons: Devicon, MIT license
+- Checkov icon: vscode-icons, MIT license
+- AWS CloudFront and AWS WAF icons: SVG Logos, CC0 1.0
+- Other brand icons: Simple Icons, CC0 1.0

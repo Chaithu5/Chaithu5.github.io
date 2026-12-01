@@ -1,0 +1,221 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  :root {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+
+    /* Midnight navy */
+    --c-bg: 5 7 15;
+    --c-surface: 11 17 34;
+    --c-card: 14 22 44;
+    --c-border: 30 42 72;
+    --c-thumb: 40 56 96;
+    --c-glass-line: 90 130 210;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background-color: rgb(var(--c-bg));
+    color: #F0EAF0;
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  /* No double-tap zoom on repeated taps; pinch zoom still works */
+  html {
+    touch-action: manipulation;
+  }
+
+  /* Brutalism DS: editorial headings — 800 weight, tight tracking */
+  h1, h2 {
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 0.95;
+  }
+  h3, h4 {
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+
+  /* Grain overlay — makes the site feel crafted, not AI-generated */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.028;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 128px 128px;
+  }
+
+  /* The spider cursor replaces the system one only where there is a precise pointer */
+  @media (hover: hover) and (pointer: fine) {
+    * {
+      cursor: none !important;
+    }
+  }
+
+  :focus-visible {
+    outline: 2px solid #00C8FF;
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: rgba(204, 20, 20, 0.35);
+    color: #F0EAF0;
+  }
+
+  ::-webkit-scrollbar {
+    width: 4px;
+  }
+  ::-webkit-scrollbar-track {
+    background: rgb(var(--c-bg));
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgb(var(--c-thumb));
+    border-radius: 2px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #CC1414;
+  }
+}
+
+@layer utilities {
+  /* Phones: the HUD shrinks with the face, so its labels need larger type */
+  @media (max-width: 767px) {
+    .hud-labels {
+      font-size: 14px;
+    }
+  }
+
+  /* Phones held sideways: text on the left, a small face on the right */
+  @media (max-height: 500px) and (orientation: landscape) {
+    .hero-layout {
+      flex-direction: row;
+      gap: 1.5rem;
+      padding-top: 4.25rem;
+      padding-bottom: 0.5rem;
+    }
+    .hero-layout > div:first-child > div:first-child {
+      margin-bottom: 0.5rem;
+    }
+    .hero-layout h1 {
+      font-size: 2.25rem;
+      margin-bottom: 0.5rem;
+    }
+    .hero-layout p {
+      max-width: none;
+      font-size: 0.875rem;
+      line-height: 1.5;
+      margin-bottom: 0.75rem;
+    }
+    .hero-layout .hero-visual {
+      width: 15rem;
+    }
+    .hero-layout .hero-face {
+      width: 140px;
+    }
+    .hero-layout .hero-hud {
+      width: 250px;
+    }
+    .hero-layout .hud-labels {
+      display: none;
+    }
+  }
+
+  /* The scroll reactor spins up while a sideways strip is being scrolled */
+  html[data-scrolling] .arc-ring {
+    animation-duration: 0.5s !important;
+  }
+
+  .animate-speak {
+    opacity: 0;
+    animation: speak 1.2s ease-out infinite;
+  }
+  @keyframes speak {
+    from { transform: scale(0.8); opacity: 0.8; }
+    to   { transform: scale(1.18); opacity: 0; }
+  }
+
+  /* starts half-way left and travels right */
+  .animate-roll {
+    animation: roll 60s linear infinite;
+  }
+  @keyframes roll {
+    from { transform: translateX(-50%); }
+    to   { transform: translateX(0); }
+  }
+
+  /* Spider-Man red → Iron Man gold gradient */
+  .text-gradient-red {
+    background: linear-gradient(135deg, #FF3B3B 0%, #E8A000 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Glassmorphism with red-purple tint */
+  .glass {
+    background: rgb(var(--c-card) / 0.75);
+    border: 1px solid rgb(var(--c-glass-line) / 0.18);
+  }
+
+  .glass-strong {
+    background: rgb(var(--c-card) / 0.80);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgb(var(--c-glass-line) / 0.30);
+  }
+
+  /* HUD corner bracket decoration — apply to relative container */
+  .hud-corners {
+    position: relative;
+  }
+  .hud-corners::before,
+  .hud-corners::after {
+    content: '';
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-color: rgba(0, 200, 255, 0.5);
+    border-style: solid;
+    pointer-events: none;
+  }
+  .hud-corners::before {
+    top: 0; left: 0;
+    border-width: 2px 0 0 2px;
+  }
+  .hud-corners::after {
+    bottom: 0; right: 0;
+    border-width: 0 2px 2px 0;
+  }
+
+  .glow-red {
+    box-shadow: 0 0 24px rgba(204, 20, 20, 0.20);
+  }
+
+  .glow-gold {
+    box-shadow: 0 0 24px rgba(232, 160, 0, 0.18);
+  }
+
+  .glow-jarvis {
+    box-shadow: 0 0 24px rgba(0, 200, 255, 0.18);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
