@@ -2,10 +2,10 @@ import { useEffect, useState } from 'react'
 
 const MAX_MS = 3200
 
-// Mobile keeps the full figure in frame (object-contain); the desktop clip is
-// shot upright and landscape-framed already, so a plain cover fit fills the wide viewport.
+// Both clips are close enough in aspect to the viewport they target that a cover fit
+// only trims a thin, even sliver off one axis — no visible crop, and no letterbox bars.
 const SOURCES = {
-  mobile: { src: '/intro-spider.mp4', poster: '/intro-spider-poster.jpg', fit: 'object-contain' },
+  mobile: { src: '/intro-spider.mp4', poster: '/intro-spider-poster.jpg', fit: 'object-cover' },
   desktop: { src: '/intro-spider-desktop.mp4', poster: '/intro-spider-desktop-poster.jpg', fit: 'object-cover' },
 }
 
