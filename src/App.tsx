@@ -1,4 +1,5 @@
 import { MotionConfig } from 'framer-motion'
+import { IntroSplash } from './components/ui/IntroSplash'
 import { ParticleCanvas } from './components/ui/ParticleCanvas'
 import { SpiderThread } from './components/ui/SpiderThread'
 import { Navbar } from './components/ui/Navbar'
@@ -17,6 +18,7 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen bg-bg">
+        <IntroSplash />
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[70] focus:bg-bg focus:border focus:border-jarvis focus:px-4 focus:py-2 focus:text-jarvis focus:font-mono focus:text-sm"

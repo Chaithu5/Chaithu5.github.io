@@ -1,0 +1,76 @@
+import { useEffect, useState } from 'react'
+
+const MAX_MS = 3200
+
+// Mobile keeps the full figure in frame (object-contain); the desktop clip is
+// shot upright and landscape-framed already, so a plain cover fit fills the wide viewport.
+const SOURCES = {
+  mobile: { src: '/intro-spider.mp4', poster: '/intro-spider-poster.jpg', fit: 'object-contain' },
+  desktop: { src: '/intro-spider-desktop.mp4', poster: '/intro-spider-desktop-poster.jpg', fit: 'object-cover' },
+}
+
+/** A short video plays on every load, then fades to reveal the site. Skippable by click/tap/key, and off entirely under reduced motion. */
+export function IntroSplash() {
+  const [visible, setVisible] = useState(false)
+  const [leaving, setLeaving] = useState(false)
+  // The desktop clip is landscape-framed, so it only fits a viewport that's actually wider than tall
+  // (a portrait tablet at the same width stays on the mobile clip, or it'd over-crop).
+  const [variant] = useState(() =>
+    window.matchMedia('(min-width: 768px) and (orientation: landscape)').matches ? SOURCES.desktop : SOURCES.mobile,
+  )
+
+  useEffect(() => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (reduced) return
+    setVisible(true)
+  }, [])
+
+  useEffect(() => {
+    if (!visible) return
+    document.body.style.overflow = 'hidden'
+    const skip = () => setLeaving(true)
+    // Any key skips, not just a clicked/focused element — the overlay itself isn't focusable
+    document.addEventListener('keydown', skip)
+    // Safety net in case autoplay, the video source, or the 'ended' event never fires
+    const timer = window.setTimeout(skip, MAX_MS)
+    return () => {
+      document.removeEventListener('keydown', skip)
+      window.clearTimeout(timer)
+    }
+  }, [visible])
+
+  useEffect(() => {
+    if (!leaving) return
+    const timer = window.setTimeout(() => {
+      setVisible(false)
+      document.body.style.overflow = ''
+    }, 500)
+    return () => window.clearTimeout(timer)
+  }, [leaving])
+
+  if (!visible) return null
+
+  return (
+    <div
+      role="presentation"
+      onClick={() => setLeaving(true)}
+      className={`fixed inset-0 z-[100] bg-bg flex items-center justify-center cursor-pointer transition-opacity duration-500 ${
+        leaving ? 'opacity-0 pointer-events-none' : 'opacity-100'
+      }`}
+    >
+      <video
+        autoPlay
+        muted
+        playsInline
+        preload="auto"
+        poster={variant.poster}
+        onEnded={() => setLeaving(true)}
+        onError={() => setLeaving(true)}
+        className={`w-full h-full ${variant.fit}`}
+        aria-hidden="true"
+      >
+        <source src={variant.src} type="video/mp4" />
+      </video>
+    </div>
+  )
+}
