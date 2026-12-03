@@ -56,16 +56,15 @@ export function IntroSplash() {
       }`}
     >
       {variant.blurBackdrop && (
-        <video
-          autoPlay
-          muted
-          playsInline
-          preload="auto"
+        // A second live video decoding the same clip was dropping frames on both (measured via
+        // getVideoPlaybackQuality) — the blur hides any detail anyway, so a still poster behind
+        // it looks identical without doubling decode cost.
+        <img
+          src={variant.poster}
+          alt=""
           className="absolute inset-0 w-full h-full object-cover scale-110 blur-3xl brightness-50"
           aria-hidden="true"
-        >
-          <source src={variant.src} type="video/mp4" />
-        </video>
+        />
       )}
       <video
         autoPlay
