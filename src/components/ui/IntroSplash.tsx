@@ -1,12 +1,11 @@
 import { useEffect, useState } from 'react'
 
-const MAX_MS = 3200
-
 // Both clips are close enough in aspect to the viewport they target that a cover fit
 // only trims a thin, even sliver off one axis — no visible crop, and no letterbox bars.
+// maxMs is a safety net (in case autoplay/onEnded never fires), sized just past each clip's own length.
 const SOURCES = {
-  mobile: { src: '/intro-spider.mp4', poster: '/intro-spider-poster.jpg', fit: 'object-cover' },
-  desktop: { src: '/intro-spider-desktop.mp4', poster: '/intro-spider-desktop-poster.jpg', fit: 'object-cover' },
+  mobile: { src: '/intro-spider.mp4', poster: '/intro-spider-poster.jpg', fit: 'object-cover', maxMs: 3200 },
+  desktop: { src: '/intro-spider-desktop.mp4', poster: '/intro-spider-desktop-poster.jpg', fit: 'object-cover', maxMs: 4000 },
 }
 
 /** A short video plays on every load, then fades to reveal the site. Skippable by click/tap/key, and off entirely under reduced motion. */
@@ -27,8 +26,7 @@ export function IntroSplash() {
     const skip = () => setLeaving(true)
     // Any key skips, not just a clicked/focused element — the overlay itself isn't focusable
     document.addEventListener('keydown', skip)
-    // Safety net in case autoplay, the video source, or the 'ended' event never fires
-    const timer = window.setTimeout(skip, MAX_MS)
+    const timer = window.setTimeout(skip, variant.maxMs)
     return () => {
       document.removeEventListener('keydown', skip)
       window.clearTimeout(timer)
