@@ -11,19 +11,15 @@ const SOURCES = {
 
 /** A short video plays on every load, then fades to reveal the site. Skippable by click/tap/key, and off entirely under reduced motion. */
 export function IntroSplash() {
-  const [visible, setVisible] = useState(false)
+  // Computed synchronously on the first render (not in an effect, which only runs after the
+  // browser's first paint) so the overlay is already up before the page underneath can show.
+  const [visible, setVisible] = useState(() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches)
   const [leaving, setLeaving] = useState(false)
   // The desktop clip is landscape-framed, so it only fits a viewport that's actually wider than tall
   // (a portrait tablet at the same width stays on the mobile clip, or it'd over-crop).
   const [variant] = useState(() =>
     window.matchMedia('(min-width: 768px) and (orientation: landscape)').matches ? SOURCES.desktop : SOURCES.mobile,
   )
-
-  useEffect(() => {
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (reduced) return
-    setVisible(true)
-  }, [])
 
   useEffect(() => {
     if (!visible) return
