@@ -1,11 +1,14 @@
 import { useEffect, useState } from 'react'
 
-// Both clips are close enough in aspect to the viewport they target that a cover fit
-// only trims a thin, even sliver off one axis — no visible crop, and no letterbox bars.
+// The mobile clip's aspect is close enough to a phone screen that a cover fit only trims a
+// thin, even sliver off one axis. The desktop clip (~1.97:1) is noticeably wider than any
+// 13"-17" laptop screen (1.5:1-1.78:1), so cover would crop hard into the sides on every one of
+// them; it gets shown in full (contain) over a blurred, scaled-up copy of itself instead, so
+// there's never a flat black bar without ever cropping the real frame.
 // maxMs is a safety net (in case autoplay/onEnded never fires), sized just past each clip's own length.
 const SOURCES = {
-  mobile: { src: '/intro-spider.mp4', poster: '/intro-spider-poster.jpg', fit: 'object-cover', maxMs: 3200 },
-  desktop: { src: '/intro-spider-desktop.mp4', poster: '/intro-spider-desktop-poster.jpg', fit: 'object-cover', maxMs: 4000 },
+  mobile: { src: '/intro-spider.mp4', poster: '/intro-spider-poster.jpg', fit: 'object-cover', blurBackdrop: false, maxMs: 3200 },
+  desktop: { src: '/intro-spider-desktop.mp4', poster: '/intro-spider-desktop-poster.jpg', fit: 'object-contain', blurBackdrop: true, maxMs: 4000 },
 }
 
 /** A short video plays on every load, then fades to reveal the site. Skippable by click/tap/key, and off entirely under reduced motion. */
@@ -52,6 +55,18 @@ export function IntroSplash() {
         leaving ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
     >
+      {variant.blurBackdrop && (
+        <video
+          autoPlay
+          muted
+          playsInline
+          preload="auto"
+          className="absolute inset-0 w-full h-full object-cover scale-110 blur-3xl brightness-50"
+          aria-hidden="true"
+        >
+          <source src={variant.src} type="video/mp4" />
+        </video>
+      )}
       <video
         autoPlay
         muted
@@ -60,7 +75,7 @@ export function IntroSplash() {
         poster={variant.poster}
         onEnded={() => setLeaving(true)}
         onError={() => setLeaving(true)}
-        className={`w-full h-full ${variant.fit}`}
+        className={`relative w-full h-full ${variant.fit}`}
         aria-hidden="true"
       >
         <source src={variant.src} type="video/mp4" />
