@@ -12,8 +12,7 @@ export const site = {
     instagram: "https://www.instagram.com/chaithu_anv/",
     // Opens a new Gmail draft addressed to me
     email: "https://mail.google.com/mail/?view=cm&fs=1&to=a.n.v.chaithu5@gmail.com",
-    // Put the PDF at public/resume.pdf, then set this to "/resume.pdf"
-    resume: "" as string,
+    resume: "/resume.pdf",
   },
 
   education: [
@@ -127,9 +126,9 @@ export const site = {
 
   // To show a certificate, put the image in public/awards/ and set image, e.g. "/awards/individual-1.jpg"
   awards: [
-    { title: "Individual Award I", kind: "individual", image: "" as string },
-    { title: "Individual Award II", kind: "individual", image: "" as string },
-    { title: "Team Award", kind: "team", image: "" as string },
+    { title: "Individual Award I", kind: "individual", image: "/awards/individual-1.jpg" },
+    { title: "Individual Award II", kind: "individual", image: "/awards/individual-2.jpg" },
+    { title: "Team Award", kind: "team", image: "/awards/team-1.jpg" },
   ],
 
   experience: {
